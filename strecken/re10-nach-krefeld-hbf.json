@@ -1,0 +1,47 @@
+{
+  "linie": "RE10",
+  "kopf": "Ersatzverkehr RE10",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Krefeld Hbf",
+  "rueckfahrt": "re10-nach-duesseldorf-hbf",
+  "begruessung": {
+    "ton": "ton/re10-begruessung-nach-krefeld-hbf.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE10. Dieser Bus fährt über Meerbusch-Osterath und Krefeld-Oppum nach Krefeld Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Meerbusch-Osterath."
+  },
+  "halte": [
+    {
+      "name": "Düsseldorf Hbf",
+      "lat": 51.2232,
+      "lon": 6.794
+    },
+    {
+      "name": "Meerbusch-Osterath",
+      "lat": 51.26859,
+      "lon": 6.625815,
+      "ansage": {
+        "ton": "ton/re10-halt-meerbusch-osterath.mp3",
+        "text": "Nächste Haltestelle: Meerbusch-Osterath."
+      }
+    },
+    {
+      "name": "Krefeld-Oppum",
+      "lat": 51.329701,
+      "lon": 6.610389,
+      "ansage": {
+        "ton": "ton/re10-halt-krefeld-oppum.mp3",
+        "text": "Nächste Haltestelle: Krefeld-Oppum."
+      }
+    },
+    {
+      "name": "Krefeld Hbf",
+      "lat": 51.326021,
+      "lon": 6.569501,
+      "sprich": "Krefeld Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/re10-endhalt-krefeld-hbf.mp3",
+        "text": "Nächste Haltestelle: Krefeld Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}
