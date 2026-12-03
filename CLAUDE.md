@@ -4,7 +4,8 @@ Statische Web-App (PWA) auf GitHub Pages: https://milo-reisen.github.io/halteste
 keine Abhängigkeiten. Läuft auf Android-Tablets in Chrome, die 1:1 auf die Monitore im Bus gespiegelt werden.
 Nutzer und Texte sind deutsch; Code-Bezeichner ebenfalls deutsch halten.
 
-- Bedienung ohne GPS (Nutzer hat GPS/Samsara verworfen): Fahrer tippt Fahrplan → Begrüßung; „Nächste Haltestelle“
+- Bedienung ohne GPS (Nutzer hat GPS/Samsara verworfen): Startseite zeigt zuerst die Linien (RB31, RB36 …), Fahrer tippt Linie → deren Fahrpläne → Fahrplan → Begrüßung
+  (nach Fahrtende zurück zu den Fahrplänen derselben Linie); „Nächste Haltestelle“
   groß in zart getönter Fläche mit feinem Rand, ohne Symbol (Fahrer soll sie als Schaltfläche erkennen, Fahrgästen soll sie
   kaum auffallen) → Ansage; 2 Minuten nach Ende der Ansage rückt die
   Anzeige weiter; am Endhalt bleibt das Bild stehen (keine Zeit, keine Rückfahrt von selbst – vom Nutzer so gewollt),

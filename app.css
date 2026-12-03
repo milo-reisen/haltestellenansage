@@ -33,6 +33,16 @@ button { font: inherit; cursor: pointer; }
 .aw-inhalt { flex: 1; overflow-y: auto; padding: 18px 26px 10px; }
 .aw-h { font-size: 22px; margin: 6px 0 14px; color: var(--grau); font-weight: 600; }
 .aw-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+.aw-kopfzeile { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; }
+.aw-kopfzeile .aw-h { margin: 0; }
+.aw-zurueck { flex: none; }
+/* Stufe 1: Linien als große Kacheln */
+.aw-liste.aw-linien { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.linie-kachel { display: flex; flex-direction: column; text-align: left; border: 0; padding: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(16,32,48,.08), 0 4px 14px rgba(16,32,48,.07); overflow: hidden; color: var(--tinte); }
+.linie-kachel:active { transform: scale(.985); }
+.lk-linie { display: grid; place-items: center; height: 132px; background: var(--k, var(--linie)); color: #fff; font-family: var(--schmal); font-size: 72px; font-weight: 700; letter-spacing: .01em; }
+.lk-text { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px 16px; }
+.lk-orte { font-size: 18px; font-weight: 600; line-height: 1.3; }
 .leer { font-size: 20px; color: var(--grau); }
 .karte { display: flex; align-items: stretch; min-height: 118px; text-align: left; border: 0; padding: 0; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(16,32,48,.08), 0 4px 14px rgba(16,32,48,.07); overflow: hidden; color: var(--tinte); }
 .karte:active { transform: scale(.985); }

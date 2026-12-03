@@ -7,7 +7,9 @@ Adresse der App: **https://milo-reisen.github.io/haltestellenansage/**
 
 ## So funktioniert es
 
-1. Der Fahrer tippt den **Fahrplan** an. Die Monitore zeigen oben Linie, Ziel und Uhrzeit, in der Mitte groß
+1. Der Fahrer tippt zuerst die **Linie** an (RB31, RB36, RE10, S11 …), dann deren **Fahrplan**.
+   Nach dem Ende einer Fahrt zeigt die App wieder die Fahrpläne derselben Linie; „‹ Alle Linien“ führt zurück.
+    Die Monitore zeigen oben Linie, Ziel und Uhrzeit, in der Mitte groß
    die nächste Haltestelle und unten den weiteren Streckenverlauf als Linie (sie wird mit jedem Halt kürzer, am Ende
    steht groß der Endhalt mit H-Schild). Paula begrüßt die Fahrgäste.
 2. Über dem großen Haltestellennamen steht **„Nächste Haltestelle“** in einer zart getönten Fläche – für die

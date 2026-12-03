@@ -164,7 +164,7 @@
     if (/^[0-9]$/.test(e.key)) tippe(e.key);
     else if (e.key === 'Backspace') tippe('x');
   });
-  function abmelden() { schreib('hsa.anmeldung', 0); zeigeAnmeldung(); }
+  function abmelden() { schreib('hsa.anmeldung', 0); gewaehlteLinie = null; zeigeAnmeldung(); }
 
   function zeigeAuswahl() {
     if (!angemeldet()) { zeigeAnmeldung(); return; }
@@ -198,12 +198,40 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') aktualisiereStrecken(); });
 
   /* ---------- Fahrplanauswahl ---------- */
+  /* Startseite in zwei Stufen: zuerst die Linien (RB31, RB36 …), nach dem Antippen deren Fahrpläne.
+   * Nach dem Ende einer Fahrt geht es zurück zu den Fahrplänen derselben Linie. */
+  let gewaehlteLinie = null;
+  const linieVon = s => s.linie || '–';
+  const alleLinien = () => [...new Set(strecken.map(linieVon))]
+    .sort((a, b) => a.localeCompare(b, 'de', { numeric: true, sensitivity: 'base' }));
+
+  function waehleLinie(l) {
+    if (l && !(history.state && history.state.hsa === 'linie')) { try { history.pushState({ hsa: 'linie' }, ''); } catch (e) { /* egal */ } }
+    gewaehlteLinie = l;
+    zeichneListe();
+    $('#auswahl .aw-inhalt').scrollTop = 0;
+  }
+  $('#aw-zurueck').addEventListener('click', () => {
+    if (history.state && history.state.hsa === 'linie') history.back();   // popstate zeigt dann die Linien
+    else waehleLinie(null);
+  });
+  window.addEventListener('popstate', () => {
+    if (!$('#auswahl').hidden && gewaehlteLinie && alleLinien().length > 1) { gewaehlteLinie = null; zeichneListe(); }
+  });
+
   function zeichneListe() {
     const box = $('#aw-liste');
     if (!strecken.length) { box.innerHTML = '<p class="leer">Keine Fahrpläne gefunden.</p>'; return; }
     const letzte = (lies('hsa.letzte', {}) || {}).id;
+    const linien = alleLinien();
+    if (linien.length === 1) gewaehlteLinie = linien[0];          // nur eine Linie: gleich die Fahrpläne
+    else if (!linien.includes(gewaehlteLinie)) gewaehlteLinie = null;
+    $('#aw-zurueck').hidden = !gewaehlteLinie || linien.length === 1;
+    $('#aw-h').textContent = gewaehlteLinie ? 'Linie ' + gewaehlteLinie + ' – Fahrplan antippen' : 'Linie antippen';
     box.innerHTML = '';
-    for (const s of strecken) {
+    box.classList.toggle('aw-linien', !gewaehlteLinie);
+    if (!gewaehlteLinie) { zeichneLinien(box, linien, letzte); return; }
+    for (const s of strecken.filter(x => linieVon(x) === gewaehlteLinie)) {
       const h = s.halte, m = h.length - 1;
       const ueber = h.slice(1, m).map(x => x.name);
       const ohneAufnahme = [s.begruessung, ...h.slice(1).map(x => x.ansage)].filter(t => !(t && t.ton)).length;
@@ -222,6 +250,30 @@
       if (ohneAufnahme) marke(ohneAufnahme + ' Ansage' + (ohneAufnahme > 1 ? 'n' : '') + ' mit Computerstimme', 'marke-tts');
       if (s.hinweis) marke(s.hinweis, 'marke-hinweis');
       b.addEventListener('click', () => starteFahrt(s.id, false));
+      box.appendChild(b);
+    }
+  }
+
+  function zeichneLinien(box, linien, letzte) {
+    for (const l of linien) {
+      const ihre = strecken.filter(x => linieVon(x) === l);
+      // Anfangs- und Endhalte aller Fahrpläne, in der Reihenfolge des längsten Fahrplans (also entlang der Strecke)
+      const orte = [];
+      for (const s of ihre) for (const n of [s.halte[0].name, s.halte[s.halte.length - 1].name]) if (!orte.includes(n)) orte.push(n);
+      const laengster = ihre.reduce((a, s) => (s.halte.length > a.halte.length ? s : a)).halte.map(x => x.name);
+      const platz = n => (laengster.includes(n) ? laengster.indexOf(n) : 1e3);
+      orte.sort((a, b) => platz(a) - platz(b));
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'linie-kachel';
+      b.style.setProperty('--k', ihre[0].farbe || '#9C1963');
+      b.innerHTML = '<span class="lk-linie"></span><span class="lk-text"><span class="lk-orte"></span><span class="karte-info"></span></span>';
+      b.querySelector('.lk-linie').textContent = l;
+      b.querySelector('.lk-orte').textContent = orte.join(' – ');
+      const info = b.querySelector('.karte-info');
+      const marke = (t, k) => { const x = document.createElement('span'); x.className = 'marke ' + (k || ''); x.textContent = t; info.appendChild(x); };
+      marke(ihre.length + (ihre.length === 1 ? ' Fahrplan' : ' Fahrpläne'));
+      if (ihre.some(s => s.id === letzte)) marke('zuletzt gefahren', 'marke-hier');
+      b.addEventListener('click', () => waehleLinie(l));
       box.appendChild(b);
     }
   }
@@ -251,6 +303,7 @@
 
   function beendeFahrt() {
     Ton.stopp();
+    if (aktiv) gewaehlteLinie = linieVon(aktiv.strecke);      // zurück zu den Fahrplänen dieser Linie
     fahrt = null; aktiv = null;
     try { if (wachSperre) wachSperre.release(); } catch (e) { /* egal */ }
     wachSperre = null;

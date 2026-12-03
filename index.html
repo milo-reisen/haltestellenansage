@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=82b9d01786">
-<script>window.HSA = {"version": "2.8.0", "stand": "1932fcdb68"};</script>
+<link rel="stylesheet" href="app.css?v=a93acca40d">
+<script>window.HSA = {"version": "2.9.0", "stand": "300c4c7c8c"};</script>
 </head>
 <body>
 
@@ -43,7 +43,10 @@
     <div class="aw-titel">Haltestellenansage</div>
   </header>
   <div class="aw-inhalt">
-    <h1 class="aw-h">Fahrplan antippen</h1>
+    <div class="aw-kopfzeile">
+      <button id="aw-zurueck" class="zweit aw-zurueck" type="button" hidden>‹ Alle Linien</button>
+      <h1 id="aw-h" class="aw-h">Linie antippen</h1>
+    </div>
     <div id="aw-liste" class="aw-liste"><p class="leer">Fahrpläne werden geladen …</p></div>
   </div>
   <footer class="aw-fuss">
@@ -173,7 +176,7 @@
 </dialog>
 
 <script src="fahrt.js?v=c3259ce1c3"></script>
-<script src="app.js?v=054e00820d"></script>
+<script src="app.js?v=f5b4ec9dc8"></script>
 <script src="verwaltung.js?v=cb1d6b0e25"></script>
 </body>
 </html>
