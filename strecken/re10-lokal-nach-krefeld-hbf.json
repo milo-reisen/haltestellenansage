@@ -1,0 +1,102 @@
+{
+  "linie": "RE10",
+  "variante": "Lokal",
+  "kopf": "Ersatzverkehr RE10",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Krefeld Hbf",
+  "rueckfahrt": "re10-express-krefeld-nach-kleve",
+  "begruessung": {
+    "ton": "ton/re10-lokal-begruessung-nach-krefeld-hbf.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE10. Dieser Bus fährt über Bedburg-Hau, Goch, Weeze, Kevelaer, Geldern, Nieukerk, Aldekerk und Kempen nach Krefeld Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Bedburg-Hau."
+  },
+  "halte": [
+    {
+      "name": "Kleve",
+      "lat": 51.79022,
+      "lon": 6.145078
+    },
+    {
+      "name": "Bedburg-Hau",
+      "lat": 51.757886,
+      "lon": 6.174062,
+      "ansage": {
+        "ton": "ton/re10-halt-bedburg-hau.mp3",
+        "text": "Nächste Haltestelle: Bedburg-Hau."
+      }
+    },
+    {
+      "name": "Goch",
+      "lat": 51.681883,
+      "lon": 6.159822,
+      "ansage": {
+        "ton": "ton/re10-halt-goch.mp3",
+        "text": "Nächste Haltestelle: Goch."
+      }
+    },
+    {
+      "name": "Weeze",
+      "lat": 51.624605,
+      "lon": 6.198276,
+      "ansage": {
+        "ton": "ton/re10-halt-weeze.mp3",
+        "text": "Nächste Haltestelle: Weeze."
+      }
+    },
+    {
+      "name": "Kevelaer",
+      "lat": 51.580728,
+      "lon": 6.251587,
+      "ansage": {
+        "ton": "ton/re10-halt-kevelaer.mp3",
+        "text": "Nächste Haltestelle: Kevelaer."
+      }
+    },
+    {
+      "name": "Geldern",
+      "lat": 51.514264,
+      "lon": 6.319472,
+      "ansage": {
+        "ton": "ton/re10-halt-geldern.mp3",
+        "text": "Nächste Haltestelle: Geldern."
+      }
+    },
+    {
+      "name": "Nieukerk",
+      "lat": 51.457502,
+      "lon": 6.375569,
+      "ansage": {
+        "ton": "ton/re10-halt-nieukerk.mp3",
+        "text": "Nächste Haltestelle: Nieukerk."
+      }
+    },
+    {
+      "name": "Aldekerk",
+      "lat": 51.435092,
+      "lon": 6.413484,
+      "ansage": {
+        "ton": "ton/re10-halt-aldekerk.mp3",
+        "text": "Nächste Haltestelle: Aldekerk."
+      }
+    },
+    {
+      "name": "Kempen",
+      "lat": 51.367912,
+      "lon": 6.424776,
+      "ansage": {
+        "ton": "ton/re10-halt-kempen.mp3",
+        "text": "Nächste Haltestelle: Kempen."
+      }
+    },
+    {
+      "name": "Krefeld Hbf",
+      "lat": 51.326021,
+      "lon": 6.569501,
+      "sprich": "Krefeld Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/re10-endhalt-krefeld-hbf.mp3",
+        "text": "Nächste Haltestelle: Krefeld Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}

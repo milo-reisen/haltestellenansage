@@ -53,6 +53,7 @@ button { font: inherit; cursor: pointer; }
 .karte-info { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .marke { font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--blau-hell); color: var(--blau); }
 .marke-hier { background: #e3f6e8; color: #17672e; }
+.marke-variante { background: var(--k, var(--linie)); color: #fff; }
 .marke-tts { background: #f1eef5; color: #5b3d7a; }
 .marke-hinweis { background: #fff4d6; color: #6b4a00; }
 .aw-fuss { display: flex; align-items: center; gap: 12px; padding: 12px 26px 16px; }

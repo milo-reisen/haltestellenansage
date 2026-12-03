@@ -73,6 +73,7 @@ Jede Fahrtrichtung ist eine Datei in `strecken/`, z. B. `strecken/s11-nach-koeln
   "ziel": "Köln-Worringen",
   "rueckfahrt": "s11-nach-neuss-hbf",
   "hinweis": "optional: kurzer Hinweis für den Fahrer auf der Karte",
+  "variante": "optional: z. B. Express oder Lokal – farbige Marke auf der Karte (bei Express auch im Kopf: kopf „Ersatzverkehr Express RE10“)",
   "begruessung": { "ton": "ton/….mp3", "text": "Sehr geehrte Fahrgäste, …" },
   "halte": [
     { "name": "Neuss Hbf", "lat": 51.203962, "lon": 6.685509 },

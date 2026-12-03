@@ -245,6 +245,7 @@
       b.querySelector('.karte-weg').textContent = 'ab ' + h[0].name + (ueber.length ? ' · über ' + ueberKurz : '');
       const info = b.querySelector('.karte-info');
       const marke = (t, k) => { const x = document.createElement('span'); x.className = 'marke ' + (k || ''); x.textContent = t; info.appendChild(x); };
+      if (s.variante) marke(s.variante, 'marke-variante');           // z. B. Express / Lokal
       if (s.id === letzte) marke('zuletzt gefahren', 'marke-hier');
       marke(h.length + ' Haltestellen');
       if (ohneAufnahme) marke(ohneAufnahme + ' Ansage' + (ohneAufnahme > 1 ? 'n' : '') + ' mit Computerstimme', 'marke-tts');

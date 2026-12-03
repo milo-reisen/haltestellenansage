@@ -190,7 +190,7 @@
       const p = zeile.querySelector('.vw-plakette');
       p.textContent = s.linie || '–';
       p.style.background = s.farbe || '#9C1963';
-      zeile.querySelector('b').textContent = 'nach ' + zielName(s);
+      zeile.querySelector('b').textContent = 'nach ' + zielName(s) + (s.variante ? ' (' + s.variante + ')' : '');
       const ohne = h.length - tonDateien(s).length;   // Begrüßung + eine Ansage je Halt
       zeile.querySelector('small').textContent = 'ab ' + h[0].name + ' · ' + h.length + ' Haltestellen · ' + h.length + ' Ansagen'
         + (ohne > 0 ? ' (' + ohne + ' mit Computerstimme)' : '') + (s.hinweis ? ' · ' + s.hinweis : '');
