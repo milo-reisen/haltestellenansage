@@ -1,0 +1,58 @@
+{
+  "linie": "RE10",
+  "variante": "Express",
+  "kopf": "Ersatzverkehr Express RE10",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Düsseldorf Hbf",
+  "rueckfahrt": "re10-express-duesseldorf-nach-kleve",
+  "begruessung": {
+    "ton": "ton/re10-express-begruessung-kleve-nach-duesseldorf.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE10 Express. Dieser Bus fährt über Geldern, Kempen und Krefeld Hauptbahnhof nach Düsseldorf Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Geldern."
+  },
+  "halte": [
+    {
+      "name": "Kleve",
+      "lat": 51.79022,
+      "lon": 6.145078
+    },
+    {
+      "name": "Geldern",
+      "lat": 51.514264,
+      "lon": 6.319472,
+      "ansage": {
+        "ton": "ton/re10-halt-geldern.mp3",
+        "text": "Nächste Haltestelle: Geldern."
+      }
+    },
+    {
+      "name": "Kempen",
+      "lat": 51.367912,
+      "lon": 6.424776,
+      "ansage": {
+        "ton": "ton/re10-halt-kempen.mp3",
+        "text": "Nächste Haltestelle: Kempen."
+      }
+    },
+    {
+      "name": "Krefeld Hbf",
+      "lat": 51.326021,
+      "lon": 6.569501,
+      "sprich": "Krefeld Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/re10-halt-krefeld-hbf.mp3",
+        "text": "Nächste Haltestelle: Krefeld Hauptbahnhof."
+      }
+    },
+    {
+      "name": "Düsseldorf Hbf",
+      "lat": 51.2232,
+      "lon": 6.794,
+      "sprich": "Düsseldorf Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/s11-endhalt-duesseldorf-hbf.mp3",
+        "text": "Nächste Haltestelle: Düsseldorf Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}

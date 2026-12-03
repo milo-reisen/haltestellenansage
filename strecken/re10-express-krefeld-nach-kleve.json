@@ -5,7 +5,7 @@
   "farbe": "#9C1963",
   "symbol": "bilder/sev.png",
   "ziel": "Kleve",
-  "rueckfahrt": "re10-lokal-nach-krefeld-hbf",
+  "rueckfahrt": "re10-express-kleve-nach-krefeld",
   "begruessung": {
     "ton": "ton/re10-express-begruessung-krefeld-nach-kleve.mp3",
     "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE10 Express. Dieser Bus fährt über Kempen und Geldern nach Kleve. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Kempen."
