@@ -242,7 +242,7 @@
       b.querySelector('.karte-linie').textContent = s.linie || '';
       b.querySelector('.karte-ziel').textContent = 'nach ' + (s.ziel || h[m].name);
       const ueberKurz = ueber.length > 4 ? ueber.slice(0, 3).join(', ') + ' …' : ueber.join(', ');
-      b.querySelector('.karte-weg').textContent = 'ab ' + h[0].name + (ueber.length ? ' · über ' + ueberKurz : '');
+      b.querySelector('.karte-weg').textContent = 'ab ' + h[0].name + (ueber.length ? ' · über ' + ueberKurz : ' · ohne Zwischenhalt');
       const info = b.querySelector('.karte-info');
       const marke = (t, k) => { const x = document.createElement('span'); x.className = 'marke ' + (k || ''); x.textContent = t; info.appendChild(x); };
       if (s.variante) marke(s.variante, 'marke-variante');           // z. B. Express / Lokal

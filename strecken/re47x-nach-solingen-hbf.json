@@ -1,0 +1,30 @@
+{
+  "linie": "RE47X",
+  "variante": "Express",
+  "kopf": "Ersatzverkehr Express RE47X",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Solingen Hbf",
+  "rueckfahrt": "re47x-nach-duesseldorf-hbf",
+  "begruessung": {
+    "ton": "ton/re47x-begruessung-nach-solingen-hbf.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE47X. Dieser Expressbus fährt ohne Zwischenhalt nach Solingen Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Solingen Hauptbahnhof."
+  },
+  "halte": [
+    {
+      "name": "Düsseldorf Hbf",
+      "lat": 51.2232,
+      "lon": 6.794
+    },
+    {
+      "name": "Solingen Hbf",
+      "lat": 51.159748,
+      "lon": 7.003685,
+      "sprich": "Solingen Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/re47x-endhalt-solingen-hbf.mp3",
+        "text": "Nächste Haltestelle: Solingen Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}
