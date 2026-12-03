@@ -1,0 +1,55 @@
+{
+  "linie": "RB31",
+  "kopf": "Ersatzverkehr RB31",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Moers",
+  "rueckfahrt": "rb31-nach-xanten-ab-moers",
+  "begruessung": {
+    "ton": "ton/rb31-begruessung-nach-moers.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RB31. Dieser Bus fährt über Alpen, Millingen und Rheinberg nach Moers. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Alpen."
+  },
+  "halte": [
+    {
+      "name": "Xanten",
+      "lat": 51.659077,
+      "lon": 6.4464
+    },
+    {
+      "name": "Alpen",
+      "lat": 51.583444,
+      "lon": 6.517931,
+      "ansage": {
+        "ton": "ton/rb31-halt-alpen.mp3",
+        "text": "Nächste Haltestelle: Alpen."
+      }
+    },
+    {
+      "name": "Millingen",
+      "lat": 51.559531,
+      "lon": 6.556826,
+      "ansage": {
+        "ton": "ton/rb31-halt-millingen.mp3",
+        "text": "Nächste Haltestelle: Millingen."
+      }
+    },
+    {
+      "name": "Rheinberg",
+      "lat": 51.541842,
+      "lon": 6.594197,
+      "ansage": {
+        "ton": "ton/rb31-halt-rheinberg.mp3",
+        "text": "Nächste Haltestelle: Rheinberg."
+      }
+    },
+    {
+      "name": "Moers",
+      "lat": 51.450079,
+      "lon": 6.641333,
+      "ansage": {
+        "ton": "ton/rb31-endhalt-moers.mp3",
+        "text": "Nächste Haltestelle: Moers. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}
