@@ -50,6 +50,7 @@ button { font: inherit; cursor: pointer; }
 .karte-text { flex: 1; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; }
 .karte-ziel { font-family: var(--schmal); font-size: 30px; font-weight: 700; line-height: 1.05; }
 .karte-weg { font-size: 17px; color: var(--grau); line-height: 1.25; }
+.karte-start { font-family: var(--schmal); font-weight: 700; font-size: 1.3em; color: #c8102e; }
 .karte-info { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .marke { font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--blau-hell); color: var(--blau); }
 .marke-hier { background: #e3f6e8; color: #17672e; }
