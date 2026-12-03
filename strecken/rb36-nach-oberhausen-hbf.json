@@ -1,0 +1,56 @@
+{
+  "linie": "RB36",
+  "kopf": "Ersatzverkehr RB36",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Oberhausen Hbf",
+  "rueckfahrt": "rb36-nach-duisburg-ruhrort",
+  "begruessung": {
+    "ton": "ton/rb36-begruessung-nach-oberhausen-hbf.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RB36. Dieser Bus fährt über Meiderich Süd, Meiderich Ost und Obermeiderich nach Oberhausen Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Meiderich Süd."
+  },
+  "halte": [
+    {
+      "name": "Duisburg-Ruhrort",
+      "lat": 51.457216,
+      "lon": 6.735279
+    },
+    {
+      "name": "Meiderich Süd",
+      "lat": 51.46876,
+      "lon": 6.780297,
+      "ansage": {
+        "ton": "ton/rb36-halt-meiderich-sued.mp3",
+        "text": "Nächste Haltestelle: Meiderich Süd."
+      }
+    },
+    {
+      "name": "Meiderich Ost",
+      "lat": 51.46802,
+      "lon": 6.803558,
+      "ansage": {
+        "ton": "ton/rb36-halt-meiderich-ost.mp3",
+        "text": "Nächste Haltestelle: Meiderich Ost."
+      }
+    },
+    {
+      "name": "Obermeiderich",
+      "lat": 51.468566,
+      "lon": 6.821391,
+      "ansage": {
+        "ton": "ton/rb36-halt-obermeiderich.mp3",
+        "text": "Nächste Haltestelle: Obermeiderich."
+      }
+    },
+    {
+      "name": "Oberhausen Hbf",
+      "lat": 51.473829,
+      "lon": 6.852,
+      "sprich": "Oberhausen Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/rb36-endhalt-oberhausen-hbf.mp3",
+        "text": "Nächste Haltestelle: Oberhausen Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}
