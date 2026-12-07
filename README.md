@@ -28,6 +28,16 @@ Halt zurück · Halt weiter (ohne Ansage) · Ansage wiederholen · Begrüßung a
 12 Stunden oder bis „Abmelden“. Auf der Fahrplanauswahl gibt es nur *Testansage*, *Neu laden* und *Abmelden* –
 Fahrer können nichts löschen und nichts umstellen.
 
+**Start:** Nach dem Antippen des Fahrplans zeigt die Anzeige „Start“. Erst wenn der Fahrer darauf tippt, begrüßt
+Paula die Fahrgäste; danach heißt die Schaltfläche „Nächste Haltestelle“.
+
+**Protokoll:** Jedes Tablet schreibt mit, wann welche Fahrt lief, welche Ansagen abgespielt wurden und ob sie bis
+zum Ende liefen, und schickt das an milo-reisen.de (ohne Netz später). Dafür muss dort das WordPress-Plugin
+„Milo Haltestellenansage – Protokoll“ aktiv sein (`wordpress/milo-haltestellenansage-protokoll/`, als ZIP unter
+*Plugins → Installieren → Plugin hochladen*). Ansehen in der App unter *Verwaltung → Protokoll der Fahrten* mit dem
+Lese-Schlüssel aus WordPress (*Einstellungen → Haltestellenansage*). Den Namen des Tablets („Bus 2“, Kennzeichen …)
+stellt der Admin unter *Einstellungen für dieses Tablet* ein. Einträge werden nach 6 Monaten gelöscht.
+
 **Verwaltung (Admin):** Auf dem Anmeldebildschirm die Admin-PIN eingeben. Dort lassen sich
 - Fahrpläne mit ihren Ansagen **löschen** – gilt für alle Tablets, sobald sie online sind (gemeinsam genutzte
   Ansagen bleiben, ein Rückfahrt-Verweis der Gegenrichtung wird entfernt),

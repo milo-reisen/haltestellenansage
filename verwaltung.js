@@ -298,6 +298,139 @@
     meldung('Der Schlüssel ist von diesem Gerät entfernt.', 'ok');
   }
 
+  /* ---------- Protokoll der Fahrten (von milo-reisen.de, WordPress-Plugin „Milo Haltestellenansage – Protokoll“) ---------- */
+  const PROTOKOLL = 'https://milo-reisen.de/wp-json/milo-hsa/v1/fahrten';
+  const PR_SCHLUESSEL = 'hsa.admin.protokoll';
+  const prSchluessel = () => { try { return localStorage.getItem(PR_SCHLUESSEL) || ''; } catch (e) { return ''; } };
+  let prFahrten = [];
+  const zwei = n => String(n).padStart(2, '0');
+  const tagText = d => d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate());
+  const uhr = (iso, sek) => { if (!iso) return '…'; const d = new Date(iso); return zwei(d.getHours()) + ':' + zwei(d.getMinutes()) + (sek ? ':' + zwei(d.getSeconds()) : ''); };
+  const datum = iso => new Date(iso).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  const dauer = (von, bis) => { const s = Math.max(0, Math.round((new Date(bis) - new Date(von)) / 1000)); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + zwei(s % 60) + ' s'; };
+
+  function zeigeProtokollTeil() {
+    const k = prSchluessel();
+    $('#vw-pr-einrichten').hidden = !!k;
+    $('#vw-pr-ansicht').hidden = !k;
+  }
+
+  function ergebnisText(f) {
+    if (f.status === 'komplett') return ['komplett', 'bis zum Ende'];
+    if (f.status === 'abgebrochen') return ['abgebrochen', 'abgebrochen'];
+    if (f.status === 'unterbrochen') return ['unterbrochen', 'App geschlossen'];
+    // „läuft“, aber seit Stunden nichts mehr gehört: Tablet aus oder ohne Netz
+    if (Date.now() - new Date(f.geaendert || f.beginn) > 6 * 3600 * 1000) return ['still', 'keine Meldung mehr'];
+    return ['laeuft', 'läuft'];
+  }
+
+  function zeichneProtokoll() {
+    const body = $('#vw-pr-liste');
+    const wahl = $('#vw-pr-geraet').value;
+    const liste = prFahrten.filter(f => !wahl || f.geraet_id === wahl);
+    body.innerHTML = '';
+    const n = { komplett: 0, abgebrochen: 0 };
+    for (const f of liste) {
+      const [klasse, text] = ergebnisText(f);
+      if (klasse === 'komplett') n.komplett++; else if (klasse === 'abgebrochen' || klasse === 'unterbrochen') n.abgebrochen++;
+      const tr = document.createElement('tr');
+      tr.className = 'pr-zeile';
+      tr.innerHTML = '<td class="eng"></td><td class="eng"></td><td></td><td><span class="pr-plakette"></span><span class="pr-titel"></span><small></small></td><td class="eng"></td><td><span class="erg"></span><small class="pr-wo"></small></td>';
+      const td = tr.children;
+      td[0].textContent = datum(f.beginn);
+      td[1].textContent = uhr(f.beginn) + '–' + (f.ende ? uhr(f.ende) : '…');
+      td[2].textContent = f.geraet_name || '–';
+      td[3].querySelector('.pr-plakette').textContent = f.linie || '–';
+      td[3].querySelector('.pr-titel').textContent = (f.titel || '').replace(f.linie || '', '').trim();
+      const ab = td[3].querySelector('small'), start = document.createElement('b');
+      start.className = 'karte-start'; start.textContent = f.start_halt || '–';
+      ab.append('ab ', start);
+      td[4].textContent = f.angesagt + ' von ' + f.gesamt + ' Halten';
+      const erg = td[5].querySelector('.erg');
+      erg.className = 'erg ' + klasse; erg.textContent = text;
+      if (klasse !== 'komplett' && klasse !== 'laeuft') {
+        const letzte = (f.ansagen || []).filter(a => a.art === 'halt' || a.art === 'endhalt').pop();
+        td[5].querySelector('.pr-wo').textContent = letzte ? 'letzte Ansage: ' + letzte.name : 'keine Haltestelle angesagt';
+      }
+      const details = document.createElement('tr');
+      details.className = 'pr-details'; details.hidden = true;
+      const zelle = document.createElement('td'); zelle.colSpan = 6;
+      const ul = document.createElement('ul'); ul.className = 'pr-ansagen';
+      for (const a of f.ansagen || []) {
+        const li = document.createElement('li');
+        const was = a.art === 'begruessung' ? 'Begrüßung' : a.art === 'wiederholung' ? 'Wiederholung' : (a.art === 'endhalt' ? 'Endhalt: ' : 'Nächste Haltestelle: ') + a.name;
+        li.append(uhr(a.von, true) + (a.bis ? '–' + uhr(a.bis, true) : '') + ' · ' + was + ' · ');
+        const ok = document.createElement('span');
+        if (a.komplett === true) { ok.className = 'ok'; ok.textContent = '✓ bis zum Ende abgespielt'; }
+        else if (a.komplett === false) { ok.className = 'nein'; ok.textContent = '✗ abgebrochen' + (a.bis ? ' nach ' + dauer(a.von, a.bis) : ''); }
+        else ok.textContent = 'läuft';
+        li.append(ok);
+        if (a.computer) li.append(' (Computerstimme)');
+        ul.appendChild(li);
+      }
+      if (!ul.children.length) ul.innerHTML = '<li>Keine Ansage abgespielt.</li>';
+      zelle.appendChild(ul); details.appendChild(zelle);
+      tr.addEventListener('click', () => { details.hidden = !details.hidden; });
+      body.append(tr, details);
+    }
+    if (!liste.length) body.innerHTML = '<tr><td colspan="6">Keine Fahrten in diesem Zeitraum.</td></tr>';
+    $('#vw-pr-summe').textContent = liste.length
+      ? liste.length + (liste.length === 1 ? ' Fahrt' : ' Fahrten') + ' · ' + n.komplett + ' bis zum Ende · ' + n.abgebrochen + ' nicht bis zum Ende'
+      : '';
+  }
+
+  async function ladeProtokoll() {
+    zeigeProtokollTeil();
+    const k = prSchluessel();
+    if (!k) return;
+    if (!$('#vw-pr-von').value) {
+      const heute = new Date(), vor = new Date(); vor.setDate(heute.getDate() - 6);
+      $('#vw-pr-von').value = tagText(vor); $('#vw-pr-bis').value = tagText(heute);
+    }
+    const von = new Date($('#vw-pr-von').value + 'T00:00:00'), bis = new Date($('#vw-pr-bis').value + 'T00:00:00');
+    bis.setDate(bis.getDate() + 1);
+    $('#vw-pr-summe').textContent = 'Protokoll wird geladen …';
+    $('#vw-pr-liste').innerHTML = '';
+    try {
+      const res = await fetch(PROTOKOLL, {
+        method: 'POST', cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ schluessel: k, von: von.toISOString(), bis: bis.toISOString() })
+      });
+      if (res.status === 403) { $('#vw-pr-summe').textContent = 'Der Protokoll-Schlüssel stimmt nicht. Bitte unten entfernen und den Schlüssel aus WordPress neu eintragen.'; return; }
+      if (res.status === 404) { $('#vw-pr-summe').textContent = 'Auf milo-reisen.de ist das WordPress-Plugin „Milo Haltestellenansage – Protokoll“ noch nicht aktiv.'; return; }
+      if (!res.ok) throw new Error('Antwort ' + res.status);
+      prFahrten = (await res.json()).fahrten || [];
+    } catch (e) {
+      $('#vw-pr-summe').textContent = 'Keine Verbindung zu milo-reisen.de. Bitte Internet prüfen und „Anzeigen“ noch einmal antippen.';
+      return;
+    }
+    const wahl = $('#vw-pr-geraet'), vorher = wahl.value, namen = new Map();
+    for (const f of prFahrten) if (f.geraet_id) namen.set(f.geraet_id, f.geraet_name || f.geraet_id);
+    wahl.innerHTML = '<option value="">alle</option>';
+    for (const [id, name] of [...namen].sort((a, b) => a[1].localeCompare(b[1], 'de', { numeric: true }))) {
+      const o = document.createElement('option'); o.value = id; o.textContent = name; wahl.appendChild(o);
+    }
+    wahl.value = namen.has(vorher) ? vorher : '';
+    zeichneProtokoll();
+  }
+
+  $('#vw-pr-speichern').addEventListener('click', () => {
+    const k = $('#vw-pr-schluessel').value.trim();
+    if (!/^lese-[A-Za-z0-9]{20,}$/.test(k)) { meldung('Das sieht nicht wie der Protokoll-Schlüssel aus. Er beginnt mit „lese-“.', 'fehler'); return; }
+    try { localStorage.setItem(PR_SCHLUESSEL, k); } catch (e) { /* egal */ }
+    $('#vw-pr-schluessel').value = '';
+    meldung('');
+    ladeProtokoll();
+  });
+  $('#vw-pr-weg').addEventListener('click', async () => {
+    if (!(await frage('Protokoll-Schlüssel entfernen?', 'Danach kannst du das Protokoll auf diesem Gerät erst wieder sehen, wenn du den Schlüssel neu einträgst.', 'Entfernen'))) return;
+    try { localStorage.removeItem(PR_SCHLUESSEL); } catch (e) { /* egal */ }
+    prFahrten = []; zeigeProtokollTeil();
+  });
+  $('#vw-pr-laden').addEventListener('click', ladeProtokoll);
+  $('#vw-pr-geraet').addEventListener('change', zeichneProtokoll);
+
   function oeffne() {
     meldung('');
     zeigeSchluessel();
@@ -305,6 +438,7 @@
     App().zeige('verwaltung');
     $('#verwaltung .aw-inhalt').scrollTop = 0;
     ladeStand();
+    ladeProtokoll();
   }
 
   $('#vw-zu').addEventListener('click', () => { stand = null; eigenerStand = null; App().zeigeAnmeldung(); });

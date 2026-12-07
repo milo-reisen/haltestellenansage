@@ -42,6 +42,7 @@
       this.k = 1;              // Index der angezeigten nächsten Haltestelle (Halt 0 ist der Startpunkt)
       this.ende = false;       // Endhalt angesagt und Wechselzeit abgelaufen
       this.angesagt = false;   // „Nächste Haltestelle“ für k wurde schon angesagt
+      this.begruesst = false;  // Begrüßung lief schon (der Fahrer startet sie mit „Start“)
       this.wechselUm = null;   // Zeitpunkt, zu dem die Anzeige weiterrückt
       this.letzterTon = null;
     }
@@ -55,9 +56,12 @@
 
     begruessung() {
       const t = ton(this.strecke, 'begruessung');
+      this.begruesst = true;
       if (t) this.letzterTon = t;
       return t;
     }
+    /** Noch nichts gesagt und noch am ersten Halt: Die Schaltfläche zeigt „Start“ für die Begrüßung. */
+    get wartetAufStart() { return !this.begruesst && !this.angesagt && this.k === 1 && !this.ende; }
 
     /** Fahrer tippt „Nächste Haltestelle“. Gibt die Ansage zurück; die Wartezeit startet mit ansageFertig(). */
     ansage() {

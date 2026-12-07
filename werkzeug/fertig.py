@@ -19,7 +19,7 @@ Mehrfaches Ausführen ändert nichts.
 import argparse, hashlib, json, pathlib, re, sys
 
 APP = 'milo-haltestellenansage'
-PROGRAMM = ('app.css', 'fahrt.js', 'app.js', 'verwaltung.js')
+PROGRAMM = ('app.css', 'fahrt.js', 'protokoll.js', 'app.js', 'verwaltung.js')
 ORDNER = {'fonts': ('.ttf', '.woff2'), 'bilder': ('.png', '.jpg', '.svg', '.webp'), 'logo': ('.png',),
           'icons': ('.png',), 'ton': ('.mp3', '.m4a', '.ogg', '.wav')}
 

@@ -87,4 +87,42 @@ assert.deepStrictEqual(plan.loeschen, ['strecken/s28-nach-mettmann.json']);
 assert.deepStrictEqual(plan.rueckVon, ['s28-nach-vohwinkel']);
 assert.throws(() => planeLoeschung({ a: alle['s28-nach-mettmann'] }, 'a'), /letzte Fahrplan/);
 console.log('  Verwaltung: Löschen geprüft');
+// 9) „Start“: Begrüßung erst auf Knopfdruck
+{
+  const g = new Fahrt(hin, {});
+  assert.ok(g.wartetAufStart, 'neue Fahrt wartet auf Start');
+  g.begruessung();
+  assert.ok(!g.wartetAufStart && g.begruesst);
+  const h2 = new Fahrt(hin, {}); h2.ansage();
+  assert.ok(!h2.wartetAufStart, 'nach der ersten Ansage kein Start mehr');
+  const h3 = new Fahrt(hin, {}); h3.weiter();
+  assert.ok(!h3.wartetAufStart, 'weitergeschaltet: kein Start mehr');
+}
+// 10) Protokoll: Ergebnis einer Fahrt
+{
+  const P = require('../protokoll.js');
+  const t0 = Date.parse('2026-12-07T16:00:00Z');
+  const st = { id: 'rb36-nach-oberhausen-hbf', linie: 'RB36', ziel: 'Oberhausen Hbf', halte: [{ name: 'A' }, { name: 'B' }, { name: 'C' }] };
+  let f = P.neueFahrt(st, { id: 'g1', name: 'Bus 2' }, t0);
+  assert.strictEqual(f.gesamt, 2); assert.strictEqual(f.status, 'laeuft'); assert.strictEqual(f.titel, 'RB36 nach Oberhausen Hbf');
+  let n = P.neueAnsage(f, 'begruessung', 'Begrüßung', t0 + 1000); P.ansageEnde(f, n, true, false, t0 + 20000);
+  n = P.neueAnsage(f, 'halt', 'B', t0 + 60000); P.ansageEnde(f, n, true, false, t0 + 63000);
+  n = P.neueAnsage(f, 'endhalt', 'C', t0 + 300000); P.ansageEnde(f, n, true, true, t0 + 310000);
+  assert.strictEqual(f.angesagt, 2);
+  P.fahrtEnde(f, t0 + 400000, false);
+  assert.strictEqual(f.status, 'komplett'); assert.strictEqual(f.ende, new Date(t0 + 400000).toISOString());
+  assert.strictEqual(f.ansagen[2].computer, true);
+  // Endhalt-Ansage mittendrin gestoppt → abgebrochen
+  f = P.neueFahrt(st, { id: 'g1', name: 'Bus 2' }, t0);
+  n = P.neueAnsage(f, 'halt', 'B', t0 + 1000); P.ansageEnde(f, n, true, false, t0 + 3000);
+  n = P.neueAnsage(f, 'endhalt', 'C', t0 + 5000);
+  P.fahrtEnde(f, t0 + 7000, false);
+  assert.strictEqual(f.status, 'abgebrochen'); assert.strictEqual(f.ansagen[1].komplett, false);
+  // App mitten in der Fahrt zu → unterbrochen, Ende = letzter bekannter Zeitpunkt
+  f = P.neueFahrt(st, { id: 'g1', name: 'Bus 2' }, t0);
+  n = P.neueAnsage(f, 'halt', 'B', t0 + 1000); P.ansageEnde(f, n, true, false, t0 + 3000);
+  P.fahrtEnde(f, t0 + 999999, true);
+  assert.strictEqual(f.status, 'unterbrochen'); assert.strictEqual(f.ende, new Date(t0 + 3000).toISOString());
+  console.log('  Start-Knopf und Protokoll geprüft');
+}
 console.log('ALLE TESTS OK');

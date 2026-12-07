@@ -36,7 +36,7 @@
     function fertig() {
       clearTimeout(wache);
       const t = laeuft; laeuft = null; audio = null;
-      if (t && t.danach) { try { t.danach(); } catch (e) { console.error(e); } }
+      if (t && t.danach) { try { t.danach({ computer: !!t.computer }); } catch (e) { console.error(e); } }
       melde();
       setTimeout(naechster, 350);
     }
@@ -57,19 +57,20 @@
       if (t.datei) {
         audio = new Audio(t.datei);
         audio.onended = fertig;
-        audio.onerror = () => { audio = null; sprich(t.text); };
-        audio.play().catch(() => { if (audio) { audio.onerror = null; audio = null; } sprich(t.text); });
+        audio.onerror = () => { audio = null; t.computer = true; sprich(t.text); };
+        audio.play().catch(() => { if (audio) { audio.onerror = null; audio = null; } t.computer = true; sprich(t.text); });
         clearTimeout(wache); wache = setTimeout(() => { if (audio) { audio.pause(); fertig(); } }, 90000);
-      } else sprich(t.text);
+      } else { t.computer = true; sprich(t.text); }
     }
 
     let beobachter = () => {};
     function melde() { beobachter(!!laeuft); }
 
     return {
-      /* danach: wird aufgerufen, wenn diese Ansage zu Ende ist */
-      spiele(t, danach) { if (t && (t.datei || t.text)) { schlange.push(Object.assign({}, t, { danach })); naechster(); } },
+      /* danach: wenn diese Ansage ganz zu Ende ist; abgebrochen: wenn sie vorher gestoppt wurde (fürs Protokoll) */
+      spiele(t, danach, abgebrochen) { if (t && (t.datei || t.text)) { schlange.push(Object.assign({}, t, { danach, abgebrochen })); naechster(); } },
       stopp() {
+        for (const t of (laeuft ? [laeuft] : []).concat(schlange)) if (t.abgebrochen) { try { t.abgebrochen(); } catch (e) { /* egal */ } }
         schlange.length = 0; clearTimeout(wache);
         if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; }
         if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -303,12 +304,17 @@
     zeige('anzeige');
     versteckeSteuerung();
     zeichneAnzeige();
-    if (einst.begruessung) Ton.spiele(fahrt.begruessung());
+    // Paula spricht erst, wenn der Fahrer „Start“ antippt (Wunsch des Nutzers) – oder sofort mit der ersten Ansage,
+    // wenn die Begrüßung in den Tablet-Einstellungen aus ist
+    if (!einst.begruessung) fahrt.begruesst = true;
+    zeichneKnopf();
+    HSAProtokoll.fahrtBeginn(s);
     schreib('hsa.letzte', { id, zeit: Date.now() });
   }
 
   function beendeFahrt() {
     Ton.stopp();
+    HSAProtokoll.fahrtEnde();
     if (aktiv) gewaehlteLinie = linieVon(aktiv.strecke);      // zurück zu den Fahrplänen dieser Linie
     fahrt = null; aktiv = null;
     try { if (wachSperre) wachSperre.release(); } catch (e) { /* egal */ }
@@ -320,13 +326,28 @@
   }
 
   /* „Nächste Haltestelle“ angetippt */
+  /* Ansage abspielen und fürs Protokoll festhalten, ob sie ganz durchlief */
+  function spieleAnsage(t, art, name, danach) {
+    if (!t) return;
+    const nr = HSAProtokoll.ansage(art, name);
+    Ton.spiele(t, info => { HSAProtokoll.ansageEnde(nr, true, info && info.computer); if (danach) danach(); },
+      () => HSAProtokoll.ansageEnde(nr, false, false));
+  }
+  function begruesse() {
+    if (!fahrt) return;
+    Ton.freischalten();
+    Ton.stopp();
+    spieleAnsage(fahrt.begruessung(), 'begruessung', 'Begrüßung', zeichneKnopf);
+    zeichneKnopf();
+  }
   function sageAn() {
     if (!fahrt) return;
     Ton.freischalten();
     const f = fahrt;
+    const art = (f.istEndhalt || f.amEnde) ? 'endhalt' : 'halt', name = f.naechster.name;
     const t = f.ansage();
     Ton.stopp();
-    Ton.spiele(t, () => { if (fahrt === f) { f.ansageFertig(Date.now()); zeichneKnopf(); } });
+    spieleAnsage(t, art, name, () => { if (fahrt === f) { f.ansageFertig(Date.now()); zeichneKnopf(); } });
     zeichneKnopf();
   }
 
@@ -423,7 +444,9 @@
   function zeichneKnopf() {
     if (!fahrt) return;
     const k = $('#az-knopf');
-    $('#az-knopf-t').textContent = fahrt.amEnde ? 'Endhaltestelle' : 'Nächste Haltestelle';
+    const start = fahrt.wartetAufStart;
+    $('#az-knopf-t').textContent = start ? 'Start' : fahrt.amEnde ? 'Endhaltestelle' : 'Nächste Haltestelle';
+    k.classList.toggle('start', start);
     k.classList.toggle('ende', fahrt.amEnde);
     k.classList.toggle('spricht', Ton.spieltGerade);
     const rest = fahrt.restMs(Date.now());
@@ -439,7 +462,7 @@
   }
   zeigeUhr(); setInterval(zeigeUhr, 5000);
 
-  $('#az-knopf').addEventListener('click', e => { e.stopPropagation(); sageAn(); });
+  $('#az-knopf').addEventListener('click', e => { e.stopPropagation(); if (fahrt && fahrt.wartetAufStart) begruesse(); else sageAn(); });
 
   /* ---------- Fahrermenü: einmal auf die Anzeige tippen ---------- */
   let steuerZeit = null, endeArmiert = null;
@@ -479,10 +502,10 @@
     const a = b.dataset.a;
     if (a === 'weiter') { Ton.stopp(); nachEreignis(fahrt.weiter()); }
     else if (a === 'zurueck') { Ton.stopp(); nachEreignis(fahrt.zurueck()); }
-    else if (a === 'begruessung') { Ton.stopp(); Ton.spiele(fahrt.begruessung()); }
+    else if (a === 'begruessung') { begruesse(); }
     else if (a === 'wiederholen') {
       Ton.stopp();
-      if (fahrt.letzterTon) Ton.spiele(fahrt.letzterTon);
+      if (fahrt.letzterTon) spieleAnsage(fahrt.letzterTon, 'wiederholung', 'letzte Ansage wiederholt');
       else { const m = $('#st-meldung'); m.textContent = 'Noch keine Ansage gemacht.'; m.hidden = false; }
     }
     else if (a === 'rueck') { starteFahrt(aktiv.strecke.rueckfahrt, false); return; }
@@ -498,10 +521,12 @@
   function zeigeEinstellungen() {
     $('#ei-wechsel').value = String(einst.wechselSek);
     $('#ei-begr').checked = !!einst.begruessung;
+    $('#ei-name').value = HSAProtokoll.geraet().name;
   }
   $('#vw-tablet').addEventListener('change', () => {
     einst.wechselSek = Number($('#ei-wechsel').value) || 120;
     einst.begruessung = $('#ei-begr').checked;
+    HSAProtokoll.setzeName($('#ei-name').value);
     schreib('hsa.einst2', einst);
   });
 

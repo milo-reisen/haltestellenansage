@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=cb31260572">
-<script>window.HSA = {"version": "2.12.1", "stand": "5a99feac90"};</script>
+<link rel="stylesheet" href="app.css?v=84b744fc8b">
+<script>window.HSA = {"version": "2.13.0", "stand": "df313fa8da"};</script>
 </head>
 <body>
 
@@ -103,6 +103,34 @@
     <div class="vw-spalte">
       <p id="vw-meldung" class="vw-meldung" role="status" hidden></p>
 
+      <section class="vw-teil" id="vw-protokoll">
+        <h2>Protokoll der Fahrten</h2>
+        <p class="vw-text">Wann welche Haltestellenansage lief und ob sie bis zum Ende abgespielt wurde. Die Tablets melden das an milo-reisen.de, sobald sie online sind. Antippen einer Fahrt zeigt jede einzelne Ansage.</p>
+        <div id="vw-pr-einrichten" hidden>
+          <p class="vw-text">Zum Ansehen einmal den Protokoll-Schlüssel eintragen. Du findest ihn in WordPress unter <b>Einstellungen → Haltestellenansage</b>.</p>
+          <div class="vw-felder">
+            <input id="vw-pr-schluessel" class="vw-lang" type="password" placeholder="lese-…" autocomplete="off" spellcheck="false" aria-label="Protokoll-Schlüssel">
+            <button type="button" id="vw-pr-speichern" class="haupt">Speichern</button>
+          </div>
+        </div>
+        <div id="vw-pr-ansicht" hidden>
+          <div class="vw-felder">
+            <label>Von <input type="date" id="vw-pr-von"></label>
+            <label>Bis <input type="date" id="vw-pr-bis"></label>
+            <label>Tablet <select id="vw-pr-geraet"><option value="">alle</option></select></label>
+            <button type="button" id="vw-pr-laden" class="haupt">Anzeigen</button>
+          </div>
+          <p id="vw-pr-summe" class="vw-text"></p>
+          <div class="vw-tabelle-rahmen">
+            <table class="vw-tabelle">
+              <thead><tr><th>Datum</th><th>Zeit</th><th>Tablet</th><th>Fahrt</th><th>Ansagen</th><th>Ergebnis</th></tr></thead>
+              <tbody id="vw-pr-liste"></tbody>
+            </table>
+          </div>
+          <p class="vw-text"><button type="button" id="vw-pr-weg" class="textknopf">Protokoll-Schlüssel von diesem Gerät entfernen</button></p>
+        </div>
+      </section>
+
       <section class="vw-teil">
         <h2>Fahrpläne</h2>
         <p class="vw-text">Ein gelöschter Fahrplan verschwindet mit seinen Ansagen von allen Tablets, sobald sie online sind. Die Fahrer können nichts löschen.</p>
@@ -153,7 +181,10 @@
               <option value="10">10 Sekunden (zum Ausprobieren)</option>
             </select>
           </label>
-          <label><input type="checkbox" id="ei-begr" checked> Begrüßung abspielen, wenn der Fahrplan angetippt wird</label>
+          <label class="ei-zeile">Name dieses Tablets fürs Protokoll
+            <input type="text" id="ei-name" maxlength="60" placeholder="z. B. Bus 2 oder MO-M2025" autocomplete="off">
+          </label>
+          <label><input type="checkbox" id="ei-begr" checked> Begrüßung anbieten: Der Fahrer startet sie mit „Start“</label>
           <div class="ei-zeile">
             <span id="ei-version"></span>
             <button type="button" id="ei-tontest" class="zweit">Testansage</button>
@@ -175,8 +206,9 @@
   </form>
 </dialog>
 
-<script src="fahrt.js?v=c3259ce1c3"></script>
-<script src="app.js?v=5e35bdb4cb"></script>
-<script src="verwaltung.js?v=0406a0718a"></script>
+<script src="fahrt.js?v=e51032ba34"></script>
+<script src="protokoll.js?v=7ac2bf2755"></script>
+<script src="app.js?v=630731e994"></script>
+<script src="verwaltung.js?v=898efee13a"></script>
 </body>
 </html>

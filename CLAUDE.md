@@ -4,8 +4,8 @@ Statische Web-App (PWA) auf GitHub Pages: https://milo-reisen.github.io/halteste
 keine Abhängigkeiten. Läuft auf Android-Tablets in Chrome, die 1:1 auf die Monitore im Bus gespiegelt werden.
 Nutzer und Texte sind deutsch; Code-Bezeichner ebenfalls deutsch halten.
 
-- Bedienung ohne GPS (Nutzer hat GPS/Samsara verworfen): Startseite zeigt zuerst die Linien (RB31, RB36 …), Fahrer tippt Linie → deren Fahrpläne → Fahrplan → Begrüßung
-  (nach Fahrtende zurück zu den Fahrplänen derselben Linie); „Nächste Haltestelle“
+- Bedienung ohne GPS (Nutzer hat GPS/Samsara verworfen): Startseite zeigt zuerst die Linien (RB31, RB36 …), Fahrer tippt Linie → deren Fahrpläne → Fahrplan → Anzeige mit „Start“
+  (Paula begrüßt erst nach Antippen von „Start“ – vom Nutzer gewünscht; nach Fahrtende zurück zu den Fahrplänen derselben Linie); „Nächste Haltestelle“
   groß in zart getönter Fläche mit feinem Rand, ohne Symbol (Fahrer soll sie als Schaltfläche erkennen, Fahrgästen soll sie
   kaum auffallen) → Ansage; 2 Minuten nach Ende der Ansage rückt die
   Anzeige weiter; am Endhalt bleibt das Bild stehen (keine Zeit, keine Rückfahrt von selbst – vom Nutzer so gewollt),
@@ -14,6 +14,11 @@ Nutzer und Texte sind deutsch; Code-Bezeichner ebenfalls deutsch halten.
   Repository über die GitHub-API (Schlüssel nur auf dem Admin-Gerät). Anmeldung: eine Fahrer-PIN für alle (anfangs 5554,
   der Admin hat beide PINs inzwischen selbst geändert – nicht mehr bekannt), eigene Admin-PIN; in `zugang.json` nur SHA-256 von „milo-hsa:“ + PIN. Fahrer dürfen nichts löschen oder umstellen –
   Einstellungen nur im Admin-Bereich.
+- Protokoll: `protokoll.js` schreibt je Fahrt mit, wann welche Ansage lief und ob sie bis zum Ende abgespielt wurde,
+  und schickt es an milo-reisen.de (WordPress-Plugin in `wordpress/milo-haltestellenansage-protokoll/`, REST
+  `milo-hsa/v1/fahrt` und `/fahrten`, Anfragen als text/plain ohne Vorab-Abruf). Sende-Schlüssel steht in protokoll.js
+  und im Plugin (müssen gleich sein); Lese-Schlüssel erzeugt das Plugin, der Admin trägt ihn in der Verwaltung ein.
+  Einträge werden nach 6 Monaten gelöscht. Plugin geändert → Version im Kopf erhöhen und dem Nutzer neu als ZIP geben.
 - Nach jeder Änderung `python3 werkzeug/fertig.py` ausführen (prüft Fahrpläne, setzt Kennungen, `sw.js`, `version.json`),
   dann `node werkzeug/test-fahrt.js`. Erst danach committen.
 - Neuer Fahrplan = eine JSON-Datei je Fahrtrichtung in `strecken/` (Format siehe README), Gegenrichtung über `rueckfahrt`.
