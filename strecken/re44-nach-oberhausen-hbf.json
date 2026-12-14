@@ -1,0 +1,47 @@
+{
+  "linie": "RE44",
+  "kopf": "Ersatzverkehr RE44",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Oberhausen Hbf",
+  "rueckfahrt": "re44-nach-bottrop-ab-oberhausen",
+  "begruessung": {
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE44. Dieser Bus fährt über Bottrop-Vonderort und Oberhausen-Osterfeld Süd nach Oberhausen Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Bottrop-Vonderort."
+  },
+  "halte": [
+    {
+      "name": "Bottrop Hbf",
+      "lat": 51.50949,
+      "lon": 6.93672,
+      "sprich": "Bottrop Hauptbahnhof"
+    },
+    {
+      "name": "Bottrop-Vonderort",
+      "lat": 51.50167,
+      "lon": 6.91222,
+      "ansage": {
+        "ton": "ton/re44-halt-bottrop-vonderort.mp3",
+        "text": "Nächste Haltestelle: Bottrop-Vonderort."
+      }
+    },
+    {
+      "name": "Oberhausen-Osterfeld Süd",
+      "lat": 51.49972,
+      "lon": 6.88444,
+      "ansage": {
+        "ton": "ton/re44-halt-oberhausen-osterfeld-sued.mp3",
+        "text": "Nächste Haltestelle: Oberhausen-Osterfeld Süd."
+      }
+    },
+    {
+      "name": "Oberhausen Hbf",
+      "lat": 51.473829,
+      "lon": 6.852,
+      "sprich": "Oberhausen Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/rb36-endhalt-oberhausen-hbf.mp3",
+        "text": "Nächste Haltestelle: Oberhausen Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}
