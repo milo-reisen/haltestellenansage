@@ -6,6 +6,7 @@
   "ziel": "Duisburg Hbf",
   "rueckfahrt": "re44-nach-bottrop-ab-duisburg",
   "begruessung": {
+    "ton": "ton/re44-begruessung-nach-duisburg-hbf.mp3",
     "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE44. Dieser Bus fährt über Bottrop-Vonderort, Oberhausen-Osterfeld Süd und Oberhausen Hauptbahnhof nach Duisburg Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Bottrop-Vonderort."
   },
   "halte": [
