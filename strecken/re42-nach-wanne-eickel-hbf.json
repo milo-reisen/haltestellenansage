@@ -1,0 +1,122 @@
+{
+  "linie": "RE42",
+  "kopf": "Ersatzverkehr RE42",
+  "farbe": "#9C1963",
+  "symbol": "bilder/sev.png",
+  "ziel": "Wanne-Eickel Hbf",
+  "rueckfahrt": "re42-nach-muenster-hbf",
+  "begruessung": {
+    "ton": "ton/re42-begruessung-nach-wanne-eickel-hbf.mp3",
+    "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE42. Dieser Bus fährt über Dülmen, Haltern und Recklinghausen Hauptbahnhof nach Wanne-Eickel Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Münster-Albachten."
+  },
+  "halte": [
+    {
+      "name": "Münster (Westf) Hbf",
+      "lat": 51.9566,
+      "lon": 7.6352,
+      "sprich": "Münster Hauptbahnhof"
+    },
+    {
+      "name": "Münster-Albachten",
+      "lat": 51.9223,
+      "lon": 7.54,
+      "ansage": {
+        "ton": "ton/re42-halt-muenster-albachten.mp3",
+        "text": "Nächste Haltestelle: Münster-Albachten."
+      }
+    },
+    {
+      "name": "Senden-Bösensell",
+      "lat": 51.9047,
+      "lon": 7.4904,
+      "ansage": {
+        "ton": "ton/re42-halt-senden-boesensell.mp3",
+        "text": "Nächste Haltestelle: Senden-Bösensell."
+      }
+    },
+    {
+      "name": "Nottuln-Appelhülsen",
+      "lat": 51.903,
+      "lon": 7.421,
+      "ansage": {
+        "ton": "ton/re42-halt-nottuln-appelhuelsen.mp3",
+        "text": "Nächste Haltestelle: Nottuln-Appelhülsen."
+      }
+    },
+    {
+      "name": "Buldern",
+      "lat": 51.866,
+      "lon": 7.3495,
+      "ansage": {
+        "ton": "ton/re42-halt-buldern.mp3",
+        "text": "Nächste Haltestelle: Buldern."
+      }
+    },
+    {
+      "name": "Dülmen",
+      "lat": 51.8297,
+      "lon": 7.2838,
+      "ansage": {
+        "ton": "ton/re42-halt-duelmen.mp3",
+        "text": "Nächste Haltestelle: Dülmen."
+      }
+    },
+    {
+      "name": "Sythen",
+      "lat": 51.786,
+      "lon": 7.233,
+      "ansage": {
+        "ton": "ton/re42-halt-sythen.mp3",
+        "text": "Nächste Haltestelle: Sythen."
+      }
+    },
+    {
+      "name": "Haltern (Westf)",
+      "lat": 51.7425,
+      "lon": 7.1874,
+      "sprich": "Haltern",
+      "ansage": {
+        "ton": "ton/re42-halt-haltern.mp3",
+        "text": "Nächste Haltestelle: Haltern."
+      }
+    },
+    {
+      "name": "Marl-Sinsen",
+      "lat": 51.696,
+      "lon": 7.17,
+      "ansage": {
+        "ton": "ton/re42-halt-marl-sinsen.mp3",
+        "text": "Nächste Haltestelle: Marl-Sinsen."
+      }
+    },
+    {
+      "name": "Recklinghausen Hbf",
+      "lat": 51.6145,
+      "lon": 7.1975,
+      "sprich": "Recklinghausen Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/re42-halt-recklinghausen-hbf.mp3",
+        "text": "Nächste Haltestelle: Recklinghausen Hauptbahnhof."
+      }
+    },
+    {
+      "name": "Recklinghausen Süd",
+      "lat": 51.5735,
+      "lon": 7.214,
+      "ansage": {
+        "ton": "ton/re42-halt-recklinghausen-sued.mp3",
+        "text": "Nächste Haltestelle: Recklinghausen Süd."
+      }
+    },
+    {
+      "name": "Wanne-Eickel Hbf",
+      "lat": 51.5312,
+      "lon": 7.1667,
+      "sprich": "Wanne-Eickel Hauptbahnhof",
+      "ansage": {
+        "ton": "ton/re42-endhalt-wanne-eickel-hbf.mp3",
+        "text": "Nächste Haltestelle: Wanne-Eickel Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+      }
+    }
+  ]
+}
