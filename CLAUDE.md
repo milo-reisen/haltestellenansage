@@ -30,6 +30,9 @@ Nutzer und Texte sind deutsch; Code-Bezeichner ebenfalls deutsch halten.
   Bis bald. Nächste Haltestelle: …“; je Halt „Nächste Haltestelle: X.“; Endhalt zusätzlich „Diese Linie endet hier.
   Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!“
   Gleiche Texte nur einmal aufnehmen und in mehreren Fahrplänen verwenden.
+  Firmenname wird „Milo“ gesprochen, nie „Mailo“ (Nutzer hat es bemängelt): im ElevenLabs-Eingabetext „Mielo Reisen“
+  schreiben, im `text` bleibt „Milo Reisen“. Whisper hört immer „Milo“ – Aussprache über die Formanten prüfen
+  (Vokal nach dem M: F1 um 300 Hz = „Mi“, um 900 Hz = „Mai“).
 - Fahrgastanzeige Design „Tag“ (vom Nutzer gewählt; das PowerPoint-Design und eine gelbe Schaltfläche hat er abgelehnt):
   weiß, Kopfband in Linienfarbe (#9C1963) mit SEV-Piktogramm, Linien-Plakette, „Ersatzverkehr nach Ziel“, Uhr;
   nächste Haltestelle groß (Barlow Semi Condensed 700); unten Streckenverlauf als Linie mit festem Abstand zwischen den
