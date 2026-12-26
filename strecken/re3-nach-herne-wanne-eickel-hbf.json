@@ -6,6 +6,7 @@
   "ziel": "Herne-Wanne-Eickel Hbf",
   "rueckfahrt": "re3-nach-oberhausen-hbf",
   "begruessung": {
+    "ton": "ton/re3-begruessung-nach-herne-wanne-eickel-hbf.mp3",
     "text": "Sehr geehrte Fahrgäste, wir begrüßen Sie im Schienenersatzverkehr der Linie RE3. Dieser Bus fährt über Gelsenkirchen Hauptbahnhof nach Herne-Wanne-Eickel Hauptbahnhof. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald. Nächste Haltestelle: Gelsenkirchen Hauptbahnhof."
   },
   "halte": [
@@ -21,6 +22,7 @@
       "lon": 7.1027,
       "sprich": "Gelsenkirchen Hauptbahnhof",
       "ansage": {
+        "ton": "ton/re3-halt-gelsenkirchen-hbf.mp3",
         "text": "Nächste Haltestelle: Gelsenkirchen Hauptbahnhof."
       }
     },
@@ -30,8 +32,8 @@
       "lon": 7.1667,
       "sprich": "Herne-Wanne-Eickel Hauptbahnhof",
       "ansage": {
-        "ton": "ton/re42-endhalt-wanne-eickel-hbf.mp3",
-        "text": "Nächste Haltestelle: Wanne-Eickel Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
+        "ton": "ton/re3-endhalt-herne-wanne-eickel-hbf.mp3",
+        "text": "Nächste Haltestelle: Herne-Wanne-Eickel Hauptbahnhof. Diese Linie endet hier. Wir bitten alle Fahrgäste auszusteigen. Milo Reisen wünscht Ihnen einen schönen Tag. Bis bald!"
       }
     }
   ]
